@@ -14,7 +14,7 @@ tower-http.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 uuid.workspace = true
-tokio-stream = "0.1"
+tokio-stream = { version = "0.1", features = ["sync"] }
 logline-engine = { path = "../logline-engine" }
 logline-core = { path = "../logline-core" }
 json_atomic = { path = "../json_atomic" }

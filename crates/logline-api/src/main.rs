@@ -1,3 +1,4 @@
+use anyhow::Context;
 use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
@@ -152,15 +153,13 @@ async fn mcp_sse(State(st): State<AppState>, Query(q): Query<McpSseQuery>) -> im
         .to_string(),
     );
 
-    let stream = BroadcastStream::new(rx).filter_map(|msg| async move {
-        match msg {
-            Ok(data) => Some(Ok::<axum::response::sse::Event, Infallible>(
-                axum::response::sse::Event::default()
-                    .event("message")
-                    .data(data),
-            )),
-            Err(_) => None,
-        }
+    let stream = BroadcastStream::new(rx).filter_map(|msg| match msg {
+        Ok(data) => Some(Ok::<axum::response::sse::Event, Infallible>(
+            axum::response::sse::Event::default()
+                .event("message")
+                .data(data),
+        )),
+        Err(_) => None,
     });
 
     axum::response::sse::Sse::new(stream)
@@ -172,6 +171,7 @@ struct McpMsgQuery {
 }
 
 #[derive(Debug, Deserialize)]
+#[allow(dead_code)]
 struct JsonRpcRequest {
     jsonrpc: String,
     id: JsonValue,
@@ -319,10 +319,8 @@ async fn main() -> anyhow::Result<()> {
     let addr: SocketAddr = "127.0.0.1:7070".parse().unwrap();
     tracing::info!("listening on http://{}", addr);
 
-    axum::Server::bind(&addr)
-        .serve(app.into_make_service())
-        .await
-        .context("serve")?;
+    let listener = tokio::net::TcpListener::bind(addr).await.context("bind")?;
+    axum::serve(listener, app).await.context("serve")?;
 
     Ok(())
 }

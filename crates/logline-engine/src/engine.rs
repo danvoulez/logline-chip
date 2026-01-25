@@ -505,7 +505,7 @@ impl Engine {
                     .caps
                     .allowed_effects
                     .iter()
-					.map(|e| format!("{e:?}"))
+                    .map(|e| format!("{e:?}"))
                     .collect::<Vec<_>>()
             }),
         };

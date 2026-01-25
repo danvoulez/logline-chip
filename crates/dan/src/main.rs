@@ -99,7 +99,9 @@ fn rec_start() -> Result<()> {
     let (wav, pidf) = rec_paths()?;
 
     if pidf.exists() {
-        return Err(anyhow!("recording already running (pid file exists): {pidf:?}"));
+        return Err(anyhow!(
+            "recording already running (pid file exists): {pidf:?}"
+        ));
     }
 
     if !check_cmd("sox") {

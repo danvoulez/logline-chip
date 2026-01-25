@@ -8,7 +8,7 @@ members = [
   "crates/logline-gen",
   "crates/logline-cli",
   "crates/logline-api",
-  "crates/logline-worker",
+  # "crates/logline-worker",  # Excluded: Cloudflare Worker with wasm target, not needed for main build
   "crates/dan",
   "xtask",
 ]
