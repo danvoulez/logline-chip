@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/policy.schema.json",
+  "title": "PolicyVerdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {"type": "string", "enum": ["allow", "deny", "doubt"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "ghost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "missing_fields": {"type": "array", "items": {"type": "string"}},
+        "missing_evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reason": {"type": "string"},
+        "signed_by": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/command_registry.schema.json",
+  "title": "CommandIndex",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "commands"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1]},
+    "registry_version": {"type": "string"},
+    "commands": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  }
+}

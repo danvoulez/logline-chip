@@ -1,0 +1,2 @@
+# Keep the core/engine panic-free where possible.
+# This file is intentionally light; enforce via CI/xtask.

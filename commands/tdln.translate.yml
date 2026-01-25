@@ -1,0 +1,50 @@
+version: 1
+
+id: "tdln.translate"
+summary: "Translate text (dsl/nl) into a canonical TDLN Core AST + proof."
+stability: "experimental"
+
+auth: "public"
+tenant: "optional"
+effects: []
+idempotency: "optional"
+mode: "direct"
+
+budget:
+  cpu_ms: 500
+  net_calls: 0
+  fs_writes: 0
+
+handler: "tdln_translate"
+
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    text:
+      type: string
+      minLength: 1
+    format:
+      type: string
+      enum: ["dsl", "nl"]
+      default: "dsl"
+  required: ["text"]
+
+output_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    ok: { type: boolean }
+    core_hash: { type: string }
+    semantic_unit: { type: object }
+    proof: { type: object }
+  required: ["ok", "core_hash", "semantic_unit", "proof"]
+
+examples:
+  - name: "DSL example"
+    input:
+      text: "ctx.user.account_type == \"premium\""
+      format: "dsl"
+    expect:
+      output:
+        ok: true

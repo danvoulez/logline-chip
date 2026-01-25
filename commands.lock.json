@@ -1,0 +1,1 @@
+{"allocated_at":"2026-01-24T00:00:00Z","by_dim":{"4096":"demo.ping","4097":"ledger.append","4098":"tdln.translate"},"by_id":{"demo.ping":4096,"ledger.append":4097,"tdln.translate":4098},"dim_range":{"end":65535,"start":4096},"next_dim":4099,"version":1}

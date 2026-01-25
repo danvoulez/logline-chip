@@ -1,0 +1,45 @@
+version: 1
+
+id: "demo.ping"
+summary: "Ping the LogLine engine."
+stability: "experimental"
+
+auth: "public"
+tenant: "optional"
+effects: []
+idempotency: "none"
+mode: "direct"
+
+budget:
+  cpu_ms: 50
+  net_calls: 0
+  fs_writes: 0
+
+handler: "demo_ping"
+
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    message:
+      type: string
+      default: "ping"
+  required: []
+
+output_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    ok: { type: boolean }
+    echo: { type: string }
+  required: ["ok", "echo"]
+
+examples:
+  - name: "Default"
+    input: {}
+    expect:
+      output: { ok: true, echo: "ping" }
+  - name: "Custom"
+    input: { message: "hello" }
+    expect:
+      output: { ok: true, echo: "hello" }

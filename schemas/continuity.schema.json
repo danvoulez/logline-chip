@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/continuity.schema.json",
+  "title": "Continuity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["trace_id", "invocation_id", "law_version", "registry_version"],
+  "properties": {
+    "trace_id": {"type": "string"},
+    "invocation_id": {"type": "string"},
+    "law_version": {"type": "string"},
+    "registry_version": {"type": "string"},
+    "current_lens": {"type": "string"},
+    "caps_summary": {"type": "object"}
+  }
+}

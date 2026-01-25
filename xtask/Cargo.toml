@@ -1,0 +1,14 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+logline-gen = { path = "../crates/logline-gen" }
+logline-engine = { path = "../crates/logline-engine" }
+logline-core = { path = "../crates/logline-core" }
+serde_json.workspace = true
+json_atomic = { path = "../crates/json_atomic" }

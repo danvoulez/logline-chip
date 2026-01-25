@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/invocation.schema.json",
+  "title": "Invocation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command_id", "input"],
+  "properties": {
+    "command_id": {"type": "string", "minLength": 1},
+    "input": {"type": "object"},
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trace_id": {"type": "string"},
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "auth": {"type": "string", "enum": ["public", "user", "admin"]},
+            "user_id": {"type": "string"}
+          }
+        },
+        "tenant": {"type": "string"},
+        "lens": {"type": "string"},
+        "idempotency_key": {"type": "string"},
+        "dry_run": {"type": "boolean"},
+        "plan_only": {"type": "boolean"},
+        "override": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason"],
+          "properties": {
+            "reason": {"type": "string", "minLength": 3},
+            "signed_by": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

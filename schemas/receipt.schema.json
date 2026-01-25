@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/receipt.schema.json",
+  "title": "ReceiptBundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "command_id",
+    "invocation_id",
+    "status",
+    "created_at",
+    "input",
+    "output",
+    "verify"
+  ],
+  "properties": {
+    "command_id": {"type": "string"},
+    "invocation_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["allow", "deny", "doubt"]},
+    "badge": {"type": "string"},
+    "created_at": {"type": "string"},
+    "policy": {"type": ["object", "null"]},
+    "plan": {"type": ["object", "null"]},
+    "input": {"type": "object"},
+    "output": {"type": "object"},
+    "verify": {"type": "object"}
+  }
+}

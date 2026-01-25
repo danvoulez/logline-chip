@@ -1,0 +1,44 @@
+version: 1
+
+id: "ledger.append"
+summary: "Append an entry to the local ledger (plan/apply)."
+stability: "experimental"
+
+auth: "user"
+tenant: "required"
+effects: ["write", "filesystem"]
+idempotency: "required"
+mode: "plan_apply"
+
+budget:
+  cpu_ms: 200
+  net_calls: 0
+  fs_writes: 1
+
+handler: "ledger_append"
+
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    entry:
+      type: object
+      additionalProperties: true
+  required: ["entry"]
+
+output_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    ok: { type: boolean }
+    entry_cid: { type: string }
+    ledger_file: { type: string }
+  required: ["ok", "entry_cid", "ledger_file"]
+
+examples:
+  - name: "Append minimal"
+    input:
+      entry: { kind: "note", text: "hello" }
+    expect:
+      output:
+        ok: true

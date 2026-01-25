@@ -1,0 +1,12 @@
+{
+  "command_to_chip": {
+    "demo.ping": "demo.ping",
+    "tdln.translate": "tdln.translate",
+    "ledger.append": "ledger.append"
+  },
+  "chip_to_handler": {
+    "demo.ping": "demo_ping",
+    "tdln.translate": "tdln_translate",
+    "ledger.append": "ledger_append"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logline.world/schemas/capabilities.schema.json",
+  "title": "Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_effects": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["read", "write", "network", "filesystem", "process", "wasm"]}
+    }
+  }
+}
