@@ -69,7 +69,7 @@ pub fn ledger_append_apply(ctx: &EngineCtx, _input: &Json, plan: &Json) -> Resul
         "entry": entry
     });
     let line = canon_string(&record);
-	writeln!(f, "{line}").context("append ledger")?;
+    writeln!(f, "{line}").context("append ledger")?;
 
     Ok(serde_json::json!({
         "ok": true,

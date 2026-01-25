@@ -14,8 +14,7 @@ use logline_core::{
     IdempotencyRequirement, McpExpose, Mode, TenantRequirement,
 };
 use logline_engine::{
-    ChipBinder, ChipBundle, Effect as ChipEffect, Expression, PolicyBit, SemanticChip,
-    Wiring,
+    ChipBinder, ChipBundle, Effect as ChipEffect, Expression, PolicyBit, SemanticChip, Wiring,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
