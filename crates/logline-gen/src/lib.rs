@@ -344,6 +344,7 @@ pub fn load_index() -> CommandIndex {
     serde_json::from_str(COMMAND_INDEX_JSON).expect("generated/command_index.json must be valid")
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Deserialize)]
 struct JsonAny(Json);
 
@@ -407,13 +408,9 @@ pub fn matches_to_invocation(matches: &clap::ArgMatches) -> Option<Invocation> {
     // Extract subcommand path.
     let mut path: Vec<String> = Vec::new();
     let mut cur = matches;
-    loop {
-        if let Some((name, sub)) = cur.subcommand() {
-            path.push(name.to_string());
-            cur = sub;
-        } else {
-            break;
-        }
+    while let Some((name, sub)) = cur.subcommand() {
+        path.push(name.to_string());
+        cur = sub;
     }
     if path.is_empty() {
         return None;
@@ -469,9 +466,11 @@ pub fn matches_to_invocation(matches: &clap::ArgMatches) -> Option<Invocation> {
     }
 
     // Meta
-    let mut meta = InvocationMeta::default();
-    meta.dry_run = matches.get_flag("dry_run");
-    meta.plan_only = matches.get_flag("plan_only");
+    let mut meta = InvocationMeta {
+        dry_run: matches.get_flag("dry_run"),
+        plan_only: matches.get_flag("plan_only"),
+        ..Default::default()
+    };
 
     if let Some(t) = matches.get_one::<String>("tenant") {
         meta.tenant = Some(t.clone());
