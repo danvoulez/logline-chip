@@ -30,6 +30,25 @@ impl Capabilities {
         allowed_effects.insert(Effect::Read);
         Self { allowed_effects }
     }
+
+    /// Create capabilities from a ChipMode.
+    pub fn from_mode(mode: &crate::chip::ChipMode) -> Self {
+        let mut allowed_effects = HashSet::new();
+        for effect in &mode.enabled_effects {
+            let core_effect = match effect {
+                crate::chip::Effect::Read => Effect::Read,
+                crate::chip::Effect::Write => Effect::Write,
+                crate::chip::Effect::Network => Effect::Network,
+                crate::chip::Effect::Filesystem => Effect::Filesystem,
+                crate::chip::Effect::Process => Effect::Process,
+                crate::chip::Effect::Wasm => Effect::Wasm,
+                // Ledger, Clock, Random don't map to core effects
+                _ => continue,
+            };
+            allowed_effects.insert(core_effect);
+        }
+        Self { allowed_effects }
+    }
 }
 
 fn auth_rank(a: &AuthLevel) -> u8 {

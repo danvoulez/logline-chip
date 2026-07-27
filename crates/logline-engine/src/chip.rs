@@ -420,6 +420,31 @@ pub enum ModePreset {
     DangerAll,
 }
 
+impl ModePreset {
+    /// Parse a mode preset from a string name.
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.to_lowercase().as_str() {
+            "conservative" => Some(Self::Conservative),
+            "dev" => Some(Self::Dev),
+            "ci" => Some(Self::Ci),
+            "ship" => Some(Self::Ship),
+            "danger_all" | "dangerall" => Some(Self::DangerAll),
+            _ => None,
+        }
+    }
+
+    /// Get the name of this preset.
+    pub fn name(&self) -> &'static str {
+        match self {
+            Self::Conservative => "conservative",
+            Self::Dev => "dev",
+            Self::Ci => "ci",
+            Self::Ship => "ship",
+            Self::DangerAll => "danger_all",
+        }
+    }
+}
+
 impl ChipMode {
     /// Conservative mode: only read, no external effects (THE DEFAULT)
     /// This is the ONLY safe default. Everything else requires explicit opt-in.
@@ -602,6 +627,40 @@ impl ChipMode {
                 .get(&Effect::Filesystem)
                 .map(|s| !s.allow.is_empty())
                 .unwrap_or(true)
+    }
+
+    /// Get the preset name for this mode (best guess based on configuration).
+    pub fn preset_name(&self) -> &'static str {
+        // Try to match known presets
+        if self.enabled_effects.len() <= 2
+            && self.enabled_effects.contains(&Effect::Read)
+            && !self.enabled_effects.contains(&Effect::Network)
+            && !self.enabled_effects.contains(&Effect::Process)
+        {
+            return "conservative";
+        }
+        if self.enabled_effects.contains(&Effect::Process)
+            && self.enabled_effects.contains(&Effect::Wasm)
+        {
+            return "danger_all";
+        }
+        if self.enabled_effects.contains(&Effect::Network)
+            && self.scopes.contains_key(&Effect::Network)
+        {
+            if self
+                .scopes
+                .get(&Effect::Network)
+                .map(|s| s.allow.iter().any(|a| a.contains("crates.io")))
+                .unwrap_or(false)
+            {
+                return "ship";
+            }
+            return "ci";
+        }
+        if self.enabled_effects.contains(&Effect::Filesystem) {
+            return "dev";
+        }
+        "conservative"
     }
 }
 
